@@ -22,20 +22,31 @@ class Solution {
     public int removeDuplicates(int[] nums) {
         
         int n=nums.length;
-
         int i=0;
         int j=1;
 
+        // while(j<n){
+
+        //     if(nums[i] != nums[j]){
+        //         i++;
+        //         nums[i]=nums[j];
+        //     }
+
+        //     j++;
+        // }
+
+        // return i+1;
         while(j<n){
-
-            if(nums[i] != nums[j]){
+            if(nums[i]==nums[j]) j++;
+            else {
+                int t=nums[i+1];
+                nums[i+1]=nums[j];
+                nums[j]=t;
+                j++;
                 i++;
-                nums[i]=nums[j];
             }
-
-            j++;
         }
-
+        System.out.println(i+" "+j);
         return i+1;
     }
 }
