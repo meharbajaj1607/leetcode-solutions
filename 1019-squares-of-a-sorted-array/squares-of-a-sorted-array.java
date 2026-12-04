@@ -39,16 +39,20 @@ class Solution {
     //     return arr;
         int n=nums.length;
         int[] ans = new int[n];
+        //either last  number or first number will be largest after squaring
         int i=0,j=n-1,k=n-1;
-        while(i<=j){
-            if(nums[i]*nums[i]>nums[j]*nums[j]){
-                ans[k]=nums[i]*nums[i];
+        while(j>=i){
+            int l=nums[i]*nums[i];
+            int r=nums[j]*nums[j];
+            if(l>r){
+                ans[k]=l;
+                k--;
                 i++;
             }else{
-                ans[k]=nums[j]*nums[j];
+                ans[k]=r;
+                k--;
                 j--;
             }
-            k--;
         }
         return ans;
     }
