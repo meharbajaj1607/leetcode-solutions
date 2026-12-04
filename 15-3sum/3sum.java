@@ -8,10 +8,7 @@ class Solution {
             int i=k+1,j=n-1;
             
             while(i<j){
-                if(i==k) i++;
-                else if(j==k)j--;
-                else{
-                    if(nums[i]+nums[j]==nums[k]*-1){
+                if(nums[i]+nums[j]==nums[k]*-1){
                         ArrayList<Integer> list = new ArrayList<>();
                         list.add(nums[i]);
                         list.add(nums[k]);
@@ -23,7 +20,6 @@ class Solution {
                         //break;
                     }else if(nums[i]+nums[j]<nums[k]*-1) i++;
                     else j--;
-                }
             }
         }
         List<List<Integer>> l = new ArrayList<>(set);
