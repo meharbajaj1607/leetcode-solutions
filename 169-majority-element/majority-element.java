@@ -20,20 +20,21 @@ class Solution {
         // }
         // return num;
         int n=nums.length;
-        int count=1;
-        int candidate=nums[0]; //majority ele
-        for(int i=1;i<n;i++){
-            if(count==0){
-                count=1;
-                candidate=nums[i]; //till now no majority ele
+        Arrays.sort(nums);
+        int i=0,j=1,count=1;
+        while(j<n){
+            if(nums[i]==nums[j]){
+                count++;
+                if(count>n/2) return nums[i];
             }
-            else if(nums[i]==candidate)count++;
-            else count--;
+            else{
+                i=j;
+                count=1;
+
+            }
+            System.out.println(count);
+            j++;
         }
-        int actual=0;
-        for(int i=0;i<n;i++){
-            if(nums[i]==candidate)actual++;
-        }
-        return (actual>n/2)?candidate:-1;
+        return nums[i];
     }
 }
