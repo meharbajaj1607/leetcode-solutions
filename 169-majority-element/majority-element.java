@@ -32,7 +32,6 @@ class Solution {
                 count=1;
 
             }
-            System.out.println(count);
             j++;
         }
         return nums[i];
