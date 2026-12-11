@@ -23,6 +23,6 @@ class Solution {
         }
     }
     public void sortColors(int[] nums) {
-        quickSort(nums,0,nums.length-1);
+       quickSort(nums,0,nums.length-1);
     }
 }
