@@ -5,6 +5,7 @@ class Solution {
         for(int i=1;i<nums.length;i++){
             prefix[i] = prefix[i-1]+nums[i];
         }
+        System.out.println(Arrays.toString(prefix));
         int count=0;
         for(int i=0;i<prefix.length;i++){
             if(prefix[i]==k) count++;
