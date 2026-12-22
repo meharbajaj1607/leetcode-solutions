@@ -7,11 +7,19 @@ class Solution {
         //     i=j;
         // }
         // return nums[i];
-        HashSet<Integer> set=new HashSet<>();
-        for(int i:nums){
-            if(set.contains(i))return i;
-            set.add(i);
+        // HashSet<Integer> set=new HashSet<>();
+        // for(int i:nums){
+        //     if(set.contains(i))return i;
+        //     set.add(i);
+        // }
+        // return 0;
+        boolean[] seen = new boolean[nums.length];
+        for (int num : nums) {
+            if (seen[num]) {
+                return num;
+            }
+            seen[num] = true;
         }
-        return 0;
+        return -1;
     }
 }
