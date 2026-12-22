@@ -1,10 +1,11 @@
 class Solution {
     public int findDuplicate(int[] nums) {
         Arrays.sort(nums);
-
-        for(int i=1;i<nums.length;i++){
-            if(nums[i]==nums[i-1])return nums[i];
+        int i=0,n=nums.length;
+        for(int j=1;j<n;j++){
+            if(nums[i]==nums[j])return nums[i];
+            i=j;
         }
-        return -1;
+        return nums[i];
     }
 }
