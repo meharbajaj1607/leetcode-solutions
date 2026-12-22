@@ -21,32 +21,50 @@
 // }
 
 //better
+// class Solution {
+//     public int findSum(int n) {
+//         int sum = 0;
+
+//         while (n > 0) {
+//             int rem = n % 10;
+//             n /= 10;
+//             sum += rem * rem;
+//         }
+
+//         return sum;
+//     }
+
+//     public boolean isHappy(int n) {
+//         HashSet<Integer> seen = new HashSet<>();
+
+//         while (n != 1) {
+//             if (seen.contains(n)) {
+//                 return false;
+//             }
+
+//             seen.add(n);
+//             n = findSum(n);
+//         }
+
+//         return true;
+//     }
+// }
+//An unhappy number eventually enters a repeating cycle. so return false when it happens
+
 class Solution {
-    public int findSum(int n) {
-        int sum = 0;
-
-        while (n > 0) {
-            int rem = n % 10;
-            n /= 10;
-            sum += rem * rem;
-        }
-
-        return sum;
-    }
-
     public boolean isHappy(int n) {
-        HashSet<Integer> seen = new HashSet<>();
+        while(n!= 1 && n != 4) {
+            int sum = 0;
+            while(n>0) {
+                int b = n%10;
+                sum = sum + b*b;
+                n/=10;
 
-        while (n != 1) {
-            if (seen.contains(n)) {
-                return false;
-            }
+            }n = sum;
 
-            seen.add(n);
-            n = findSum(n);
-        }
 
-        return true;
+        
+        
+    }return n == 1;
     }
 }
-//An unhappy number eventually enters a repeating cycle. so return false when it happens
