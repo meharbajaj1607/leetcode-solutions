@@ -11,12 +11,14 @@
  */
 public class Solution {
     public ListNode detectCycle(ListNode head) {
-        HashSet<ListNode> set = new HashSet<>();
+        if (head == null || head.next == null)
+            return null;
         ListNode temp = head;
+        HashSet<ListNode> set=new HashSet<>();
         while(temp!=null){
             if(set.contains(temp))return temp;
             set.add(temp);
-            temp = temp.next;
+            temp=temp.next;
         }
         return null;
     }
