@@ -10,12 +10,13 @@
  */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        if(head==null || head.next==null)return head;
-        ListNode temp = head;
-        while(temp.next!=null){
-            if(temp.val==temp.next.val){
-                temp.next = temp.next.next;
-            }else temp = temp.next;
+        if(head==null || head.next==null) return head;
+        ListNode t1=head,t2=head;
+        while(t1!=null){
+            while(t2!=null && t1.val==t2.val)t2=t2.next;
+            t1.next=t2;
+            t1=t2;
+            if(t2 != null)t2=t2.next;
         }
         return head;
     }
