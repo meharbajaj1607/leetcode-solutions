@@ -18,6 +18,9 @@ class Solution {
             n++;
         }
         k=k%n;
+        if (k == 0) {
+            return head;
+        }
         temp = head;
         int prev=temp.val;
         for (int i = 0; i < k; i++) {
