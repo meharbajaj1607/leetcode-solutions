@@ -3,9 +3,9 @@ class Solution {
         if (points.length == 0) return 0; // Handle empty input safely
 
         Arrays.sort(points, (a, b) -> Integer.compare(a[1], b[1])); // Overflow-safe sort by end coordinate
-        for(int i=0;i<points.length;i++){
-            System.out.print(Arrays.toString(points[i])+" ");
-        }
+        // for(int i=0;i<points.length;i++){
+        //     System.out.print(Arrays.toString(points[i])+" ");
+        // }
         int arrows = 1; // Shoot first arrow at the earliest end coordinate
         int arrowPos = points[0][1]; // Current arrow x-position
 
